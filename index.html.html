@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Шайыр ауылы</title>
+
+<style>
+
+/* Беттер */
+
+.page{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+/* Табиғат анимациясы */
+
+.nature-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+pointer-events:none;
+}
+
+/* бұлт */
+
+.cloud{
+position:absolute;
+top:50px;
+width:220px;
+opacity:0.5;
+animation:cloudMove 70s linear infinite;
+}
+
+.cloud2{
+top:140px;
+animation-duration:100s;
+}
+
+@keyframes cloudMove{
+0%{left:-300px;}
+100%{left:110%;}
+}
+
+/* жапырақ */
+
+.leaf{
+position:absolute;
+width:40px;
+animation:leafFall 12s linear infinite;
+}
+
+@keyframes leafFall{
+
+0%{
+transform:translateY(-60px) rotate(0deg);
+opacity:0;
+}
+
+20%{opacity:1;}
+
+100%{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* Басты бет */
+
+.home{
+
+background:url("shayyr.png");
+background-size:cover;
+background-position:center;
+height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+color:white;
+
+}
+
+/* Батырма */
+
+button{
+
+padding:14px 30px;
+margin:10px;
+
+font-size:18px;
+
+border:none;
+border-radius:30px;
+
+background:#c62828;
+
+color:white;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Меню */
+
+.menu{
+
+background:linear-gradient(135deg,#1b5e20,#c62828);
+color:white;
+
+min-height:100vh;
+
+}
+
+/* Карточкалар */
+
+.grid{
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+gap:25px;
+
+padding:40px;
+
+}
+
+.card{
+
+width:80%;
+max-width:600px;
+
+background:linear-gradient(135deg,#2e7d32,#e53935);
+
+padding:35px;
+
+border-radius:20px;
+
+font-size:28px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:0.4s;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+}
+
+.card:hover{
+
+transform:scale(1.1);
+
+}
+
+/* Ашық беттер */
+
+.light{
+
+background:linear-gradient(135deg,#e8f5e9,#ffebee);
+
+min-height:100vh;
+
+}
+
+/* текст */
+
+.text{
+
+max-width:900px;
+
+margin:auto;
+
+text-align:left;
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+
+line-height:1.6;
+
+font-size:18px;
+
+}
+
+/* Видео grid */
+
+.video-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+
+justify-items:center;
+
+margin-top:30px;
+
+}
+
+.video-grid video{
+
+width:100%;
+
+max-width:400px;
+
+border-radius:15px;
+
+}
+
+img{
+
+width:80%;
+max-width:700px;
+
+border-radius:20px;
+
+margin:20px;
+
+}
+
+iframe{
+
+width:90%;
+height:500px;
+
+border-radius:20px;
+
+margin:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Табиғат анимациясы -->
+
+<div class="nature-bg">
+
+<img class="cloud" src="cloud.png">
+<img class="cloud cloud2" src="cloud.png">
+
+<img class="leaf" style="left:10%" src="leaf.png">
+<img class="leaf" style="left:40%;animation-delay:3s" src="leaf.png">
+<img class="leaf" style="left:70%;animation-delay:6s" src="leaf.png">
+
+</div>
+
+<!-- БАСТЫ БЕТ -->
+
+<div id="home" class="page home active">
+
+<button onclick="toggleAudio()">🔊 Аудио</button>
+
+<button onclick="showPage('menu')">📂 Басты меню</button>
+
+</div>
+
+<!-- МЕНЮ -->
+
+<div id="menu" class="page menu">
+
+<h1>Бөлімдер</h1>
+
+<div class="grid">
+
+<div class="card" onclick="showPage('shayyr')">
+Шайыр туралы
+</div>
+
+<div class="card" onclick="showPage('nature')">
+Табиғат ерекшеліктері
+</div>
+
+<div class="card" onclick="showPage('flora')">
+Флора мен фауна
+</div>
+
+<div class="card" onclick="showPage('tourism')">
+Туристерге арнайы
+</div>
+
+<div class="card" onclick="showPage('future')">
+Болашағы
+</div>
+
+<div class="card" onclick="showPage('map')">
+3D карта
+</div>
+
+</div>
+
+<button onclick="showPage('home')">⬅ Артқа</button>
+
+</div>
+
+<!-- ШАЙЫР -->
+
+<div id="shayyr" class="page light">
+
+<h1>Шайыр ауылы</h1>
+
+<img src="shayyr2.png">
+
+<div class="text">
+
+<h2>Географиялық орны</h2>
+
+<p>
+Шайыр — Маңғыстау облысы, Маңғыстау ауданындағы ауыл.
+Шайыр ауылдық округінің орталығы.
+</p>
+
+<p>
+Аудан орталығы Шетпе ауылынан шамамен
+45–50 км жерде орналасқан.
+</p>
+
+<h2>Табиғаты</h2>
+
+<ul>
+
+<li>Шерқала тауы</li>
+<li>Айрақты Шоманов</li>
+<li>Ақмыш сайы</li>
+
+</ul>
+
+</div>
+
+<button onclick="showPage('menu')">⬅ Артқа</button>
+
+</div>
+
+<!-- ТАБИҒАТ -->
+
+<div id="nature" class="page light">
+
+<h1>Табиғат ерекшеліктері</h1>
+
+<div class="video-grid">
+
+<video controls src="nature1.mp4"></video>
+<video controls src="nature2.mp4"></video>
+<video controls src="nature3.mp4"></video>
+<video controls src="nature4.mp4"></video>
+
+</div>
+
+<button onclick="showPage('menu')">⬅ Артқа</button>
+
+</div>
+
+<!-- ФЛОРА -->
+
+<div id="flora" class="page light">
+
+<h1>Флора мен фауна</h1>
+
+<div class="video-grid">
+
+<video controls src="animal1.mp4"></video>
+<video controls src="animal2.mp4"></video>
+<video controls src="animal3.mp4"></video>
+<video controls src="animal4.mp4"></video>
+<video controls src="animal5.mp4"></video>
+<video controls src="animal6.mp4"></video>
+
+</div>
+
+<button onclick="showPage('menu')">⬅ Артқа</button>
+
+</div>
+
+<!-- ТУРИЗМ -->
+
+<div id="tourism" class="page light">
+
+<h1>Туристерге арнайы</h1>
+
+<img src="shayyr.png">
+
+<p>
+Шайыр ауылы табиғаты әсем аймақта орналасқан.
+Туристер үшін Шерқала, Айрақты, Ақмыш сияқты
+көрікті жерлер өте танымал.
+</p>
+
+<button onclick="showPage('menu')">⬅ Артқа</button>
+
+</div>
+
+<!-- БОЛАШАҚ -->
+
+<div id="future" class="page light">
+
+<h1>Шайырдың болашағы</h1>
+
+<video controls src="future.mp4"></video>
+
+<button onclick="showPage('menu')">⬅ Артқа</button>
+
+</div>
+
+<!-- КАРТА -->
+
+<div id="map" class="page light">
+
+<h1>3D карта</h1>
+
+<iframe src="https://www.google.com/maps?q=shayyr&output=embed"></iframe>
+
+<button onclick="showPage('menu')">⬅ Артқа</button>
+
+</div>
+
+<audio id="audio" src="audio.mp3"></audio>
+
+<script>
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(page).classList.add("active");
+
+}
+
+function toggleAudio(){
+
+let audio=document.getElementById("audio");
+
+if(audio.paused){
+
+audio.play();
+
+}else{
+
+audio.pause();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
